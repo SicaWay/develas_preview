@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <title>DevElas | Vagas de tecnologia para mulheres</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="tema.css">
+  <script>
+    (function() {
+      const temaSalvo = localStorage.getItem('develas-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', temaSalvo);
+    })();
+  </script>
+  <style>
+    .pagina-view { display: none; }
+    .pagina-view.ativa { display: block; }
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.5; }
+    }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100 develas-body">
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-md sticky-top develas-navbar py-2">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#inicio" onclick="irPara('inicio'); return false;">
+        <img src="logo.png" alt="DevElas" class="develas-logo-nav">
+      </a>
+
+      <!-- Switch deslizante Claro (#F277D1) / Escuro (#8041D9) -->
+      <div class="theme-switch-wrapper mx-auto mx-md-3">
+        <span class="theme-icon-sun" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="12" r="5"/>
+            <path stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/>
+          </svg>
+        </span>
+
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Alternar entre modo claro e escuro"></button>
+
+        <span class="theme-icon-moon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </span>
+      </div>
+
+      <button class="navbar-toggler" type="button" aria-label="Abrir menu"
+              data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-md-center gap-2 mt-2 mt-md-0">
+          <li class="nav-item">
+            <a class="nav-link develas-nav-link active" data-nav="inicio" href="#inicio" onclick="irPara('inicio'); return false;">Início</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link develas-nav-link" data-nav="sobre" href="#sobre" onclick="irPara('sobre'); return false;">Sobre</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link develas-nav-link" data-nav="mural" href="#mural" onclick="irPara('mural'); return false;">Vagas</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link develas-nav-link" data-nav="mentoras" href="#mentoras" onclick="irPara('mentoras'); return false;">Mentoras</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link develas-nav-link" data-nav="contato" href="#contato" onclick="irPara('contato'); return false;">Fale Conosco</a>
+          </li>
+          <li class="nav-item d-flex my-2 my-md-0 ms-md-2">
+            <a class="btn-develas-pill text-decoration-none py-1 px-3 fs-6" href="#mural" onclick="irPara('mural'); return false;">Explorar</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow-1">
+
+    <!-- ==================== PÁGINA: INÍCIO ==================== -->
+    <div id="view-inicio" class="pagina-view ativa">
+      <div class="py-4 py-md-5">
+        <div class="container">
+          <section class="develas-hero p-4 p-md-5 mb-5">
+            <div class="hero-z-content py-3">
+              <div class="mb-3">
+                <img src="logo.png" alt="DevElas" class="develas-logo-hero">
+              </div>
+              <p class="lead text-develas-sec mb-4" style="max-width: 560px;">
+                Conectando mulheres a oportunidades reais na área de tecnologia.
+              </p>
+              <div class="d-flex flex-wrap align-items-center gap-3">
+                <span class="badge-mod font-mono-tech py-2 px-3 d-inline-flex align-items-center gap-2"
+                      style="background: var(--chip-bg); border: 1px solid var(--border-card); font-size: 0.85rem; color: var(--accent-lime);">
+                  <span class="d-inline-block rounded-circle"
+                        style="width: 7px; height: 7px; background-color: var(--accent-lime); animation: pulse 2s infinite;"></span>
+                  3 vagas abertas agora
+                </span>
+                <a class="btn btn-develas-pill" href="#mural" onclick="irPara('mural'); return false;">Ver vagas</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Por que a DevElas? -->
+          <section class="pt-2 mb-5">
+            <h2 class="h4 fw-bold text-develas-main text-center mb-4">Por que a DevElas?</h2>
+            <div class="row g-4">
+              <div class="col-md-4">
+                <div class="card h-100 develas-card develas-card-hover p-2">
+                  <div class="card-body">
+                    <span class="badge-area d-inline-block mb-3 font-mono-tech">CURADORIA</span>
+                    <h3 class="h5 fw-bold text-develas-main">Curadoria sem ruído</h3>
+                    <p class="card-text text-develas-sec mb-0">
+                      Chega de garimpar links perdidos em grupos: todas as oportunidades abertas ficam organizadas num só lugar.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card h-100 develas-card develas-card-hover p-2">
+                  <div class="card-body">
+                    <span class="badge-mod d-inline-block mb-3 font-mono-tech">FILTROS</span>
+                    <h3 class="h5 fw-bold text-develas-main">Busca direta ao ponto</h3>
+                    <p class="card-text text-develas-sec mb-0">
+                      Filtre rapidamente entre vagas remotas, híbridas ou presenciais e encontre o formato ideal para sua rotina.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card h-100 develas-card develas-card-hover p-2">
+                  <div class="card-body">
+                    <span class="badge-area d-inline-block mb-3 font-mono-tech">COMUNIDADE</span>
+                    <h3 class="h5 fw-bold text-develas-main">De devs para devs</h3>
+                    <p class="card-text text-develas-sec mb-0">
+                      Uma plataforma pensada por mulheres que constroem tecnologia todos os dias para impulsionar outras carreiras femininas.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-center mt-4 pt-2">
+              <a class="btn btn-develas-outline font-mono-tech" href="#sobre" onclick="irPara('sobre'); return false;">
+                SAIBA MAIS →
+              </a>
+            </div>
+          </section>
+
+          <!-- Últimas vagas publicadas -->
+          <section class="pt-3">
+            <div class="text-center mb-4">
+              <h2 class="h4 fw-bold text-develas-main mb-1">Últimas vagas publicadas</h2>
+              <span class="small text-develas-sec font-mono-tech">Mostrando 3 de 3 abertas</span>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-3 g-4 mb-4" id="home-vagas-grid"></div>
+
+            <div class="text-center pt-2">
+              <a class="btn btn-develas-pill font-mono-tech" href="#mural" onclick="irPara('mural'); return false;">
+                VER TODAS AS VAGAS →
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PÁGINA: SOBRE ==================== -->
+    <div id="view-sobre" class="pagina-view">
+      <div class="py-4 py-md-5">
+        <div class="container" style="max-width: 960px;">
+          <section class="develas-card p-4 p-md-5 mb-4">
+            <span class="badge-area d-inline-flex align-items-center gap-2 mb-3 font-mono-tech">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              </svg>
+              SOBRE O COLETIVO
+            </span>
+
+            <h1 class="h2 fw-bold text-develas-main mb-3">Quem somos e por que criamos a DevElas</h1>
+            <p class="text-develas-sec mb-3">
+              A DevElas nasceu como um coletivo de mulheres apaixonadas por tecnologia com um objetivo claro:
+              abrir portas reais e diminuir a distância entre talentos femininos e boas empresas.
+              Sabemos que buscar a primeira vaga ou dar o próximo passo na carreira pode ser desafiador quando as oportunidades ficam dispersas.
+            </p>
+            <p class="text-develas-sec mb-4">
+              Por isso, criamos um ecossistema completo que une oportunidades transparentes, capacitação prática e
+              comprovação de habilidades — tudo integrado em um só lugar para facilitar a conexão entre grandes talentos e as empresas.
+            </p>
+
+            <!-- Mini-Mapa do Ecossistema Integrado -->
+            <div class="mb-4 pt-2">
+              <p class="small fw-bold text-develas-pink font-mono-tech text-uppercase mb-3" style="letter-spacing: 0.06em;">
+                NOSSO ECOSSISTEMA INTEGRADO
+              </p>
+              <div class="eco-flow">
+                <div class="eco-step">
+                  <div class="eco-step-head">
+                    <span class="eco-title"><span class="eco-num">01 ·</span> DevElas</span>
+                    <span class="eco-tag">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                      </svg>
+                      Vagas Curadas
+                    </span>
+                  </div>
+                  <p class="eco-desc">Mural de oportunidades selecionadas e organizadas por modalidade</p>
+                </div>
+
+                <div class="eco-arrow" aria-hidden="true">→</div>
+
+                <div class="eco-step">
+                  <div class="eco-step-head">
+                    <span class="eco-title"><span class="eco-num">02 ·</span> Academia</span>
+                    <span class="eco-tag">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                      </svg>
+                      Trilhas e XP
+                    </span>
+                  </div>
+                  <p class="eco-desc">Capacitação prática em tecnologia, projetos e missões gamificadas</p>
+                </div>
+
+                <div class="eco-arrow" aria-hidden="true">→</div>
+
+                <div class="eco-step">
+                  <div class="eco-step-head">
+                    <span class="eco-title"><span class="eco-num">03 ·</span> Portfólio</span>
+                    <span class="eco-tag">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>
+                      </svg>
+                      Vitrine Pública
+                    </span>
+                  </div>
+                  <p class="eco-desc">Comprovação de habilidades e projetos compartilháveis para recrutadoras</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cards: Nossa Missão e Como Participar -->
+            <div class="row g-3 pt-1">
+              <div class="col-md-6">
+                <div class="p-4 rounded-4 h-100 sobre-box-missao">
+                  <span class="sobre-pill-missao mb-3">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+                    </svg>
+                    NOSSA MISSÃO
+                  </span>
+                  <p class="fw-semibold text-develas-main mb-0">
+                    Conectar mulheres desenvolvedoras, analistas e designers a vagas onde possam crescer, aprender e liderar.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-4 rounded-4 h-100 sobre-box-participar">
+                  <span class="sobre-pill-participar mb-3">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+                      <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+                    </svg>
+                    COMO PARTICIPAR
+                  </span>
+                  <ol class="sobre-steps-list mb-0">
+                    <li><strong>01.</strong> Explore as vagas do mural</li>
+                    <li><strong>02.</strong> Prepare-se com a Academia</li>
+                    <li><strong>03.</strong> Publique no Portfólio</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pilares de Confiança -->
+            <div class="row g-3 mt-4 pt-2">
+              <div class="col-md-4">
+                <div class="sobre-pillar">
+                  <svg class="sobre-pillar-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                  </svg>
+                  <div>
+                    <h3 class="h6 fw-bold text-develas-main mb-1">Curadoria Verificada</h3>
+                    <p class="small text-develas-sec mb-0">Vagas reais revisadas sem anúncios fantasma</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="sobre-pillar">
+                  <svg class="sobre-pillar-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>
+                  </svg>
+                  <div>
+                    <h3 class="h6 fw-bold text-develas-main mb-1">Trilha + Portfólio</h3>
+                    <p class="small text-develas-sec mb-0">Prática integrada com Academia e Vitrine</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="sobre-pillar">
+                  <svg class="sobre-pillar-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                  <div>
+                    <h3 class="h6 fw-bold text-develas-main mb-1">Mentoria Real</h3>
+                    <p class="small text-develas-sec mb-0">Rede de apoio com profissionais da área</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-3 mt-4 pt-2">
+              <a href="#mural" onclick="irPara('mural'); return false;" class="btn btn-develas-primary-solid">Explorar vagas abertas</a>
+              <a href="#inicio" onclick="irPara('inicio'); return false;" class="btn btn-sobre-voltar">← Voltar ao Início</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PÁGINA: MURAL DE VAGAS ==================== -->
+    <div id="view-mural" class="pagina-view">
+      <div class="container py-4 py-md-5">
+        <div class="mb-4">
+          <h1 class="fw-bold text-develas-main mb-1">Mural de vagas</h1>
+          <p class="text-develas-sec mb-0" id="mural-contador">3 vagas esperando por você.</p>
+        </div>
+
+        <form id="form-filtros" class="develas-card p-4 mb-4" onsubmit="filtrarVagas(event)">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+              <label for="filtro-area" class="form-label text-develas-sec fw-semibold">Área</label>
+              <select id="filtro-area" class="form-select develas-input">
+                <option value="">Todas</option>
+                <option value="Front-end">Front-end</option>
+                <option value="Back-end">Back-end</option>
+                <option value="Design">Design</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label for="filtro-nivel" class="form-label text-develas-sec fw-semibold">Nível</label>
+              <select id="filtro-nivel" class="form-select develas-input">
+                <option value="">Todos</option>
+                <option value="Júnior">Júnior</option>
+                <option value="Pleno">Pleno</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label for="filtro-modalidade" class="form-label text-develas-sec fw-semibold">Modalidade</label>
+              <select id="filtro-modalidade" class="form-select develas-input">
+                <option value="">Todas</option>
+                <option value="Remoto">Remoto</option>
+                <option value="Híbrido">Híbrido</option>
+              </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+              <button type="submit" class="btn btn-develas-pill flex-fill">Filtrar</button>
+              <button type="button" class="btn btn-develas-outline flex-fill text-center" onclick="limparFiltros()">Limpar</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="mural-vagas-grid"></div>
+      </div>
+    </div>
+
+    <!-- ==================== PÁGINA: MENTORAS ==================== -->
+    <div id="view-mentoras" class="pagina-view">
+      <section class="container py-5">
+        <div class="mb-4">
+          <h1 class="display-5 fw-bold text-develas-main mb-2">Mentoras do Coletivo</h1>
+          <p class="lead text-develas-sec col-lg-8">
+            Mulheres que já estão na tecnologia e ajudam quem está chegando:
+            tiram dúvidas, revisam portfólios e conversam sobre carreira.
+          </p>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+          <div class="col">
+            <div class="develas-card develas-card-hover h-100 d-flex flex-column justify-content-between p-4">
+              <div>
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="avatar-mentora">CA</div>
+                  <div>
+                    <h2 class="h5 fw-bold text-develas-main mb-1">Camila Andrade</h2>
+                    <p class="text-develas-sec small mb-0">Dev Front-end Sênior · Pixel Lab</p>
+                  </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <span class="badge-area">Front-end</span>
+                  <span class="badge-mod">Mentora Ativa</span>
+                  <span class="badge-nivel font-mono-tech">7 anos na área</span>
+                </div>
+                <p class="text-develas-sec small mb-3">Ajudo iniciantes com HTML, CSS, JavaScript, revisão de portfólio e preparação para entrevistas técnicas.</p>
+              </div>
+              <div class="pt-2 border-top" style="border-color: var(--border-card) !important;">
+                <p class="status-mentora-ok mb-0">✓ Aceitando mentoradas</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="develas-card develas-card-hover h-100 d-flex flex-column justify-content-between p-4">
+              <div>
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="avatar-mentora">MR</div>
+                  <div>
+                    <h2 class="h5 fw-bold text-develas-main mb-1">Mariana Rocha</h2>
+                    <p class="text-develas-sec small mb-0">Engenheira Back-end · TechNova</p>
+                  </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <span class="badge-area">Back-end</span>
+                  <span class="badge-mod">Mentora Ativa</span>
+                  <span class="badge-nivel font-mono-tech">6 anos na área</span>
+                </div>
+                <p class="text-develas-sec small mb-3">Foco em Python, Django, APIs REST e organização de projetos no GitHub para quem está buscando a primeira vaga.</p>
+              </div>
+              <div class="pt-2 border-top" style="border-color: var(--border-card) !important;">
+                <p class="status-mentora-ok mb-0">✓ Aceitando mentoradas</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="develas-card develas-card-hover h-100 d-flex flex-column justify-content-between p-4">
+              <div>
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="avatar-mentora">JL</div>
+                  <div>
+                    <h2 class="h5 fw-bold text-develas-main mb-1">Júlia Lima</h2>
+                    <p class="text-develas-sec small mb-0">UI/UX Designer · Studio Cria</p>
+                  </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <span class="badge-area">Design</span>
+                  <span class="badge-mod">Mentora Ativa</span>
+                  <span class="badge-nivel font-mono-tech">5 anos na área</span>
+                </div>
+                <p class="text-develas-sec small mb-3">Apoio com Figma, identidade visual, acessibilidade e construção de interfaces responsivas e bem acabadas.</p>
+              </div>
+              <div class="pt-2 border-top" style="border-color: var(--border-card) !important;">
+                <p class="status-mentora-cheia mb-0">⏸ Agenda cheia no momento</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PÁGINA: FALE CONOSCO ==================== -->
+    <div id="view-contato" class="pagina-view">
+      <div class="container py-4 py-md-5">
+        <div class="mb-4">
+          <span class="badge-area d-inline-block mb-3 font-mono-tech">FALE CONOSCO</span>
+          <p class="lead text-develas-sec mb-0">
+            Tem uma vaga para indicar, uma dúvida ou uma ideia? Conta pra gente.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="card develas-card p-3 p-md-4">
+              <div class="card-body">
+                <form onsubmit="event.preventDefault(); alert('Modo de demonstração: envio de mensagens em breve!');">
+                  <div class="mb-3">
+                    <label class="form-label font-mono-tech small fw-bold text-develas-lime" for="nome">Nome</label>
+                    <input class="form-control develas-input" type="text" id="nome" placeholder="Seu nome completo">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label font-mono-tech small fw-bold text-develas-lime" for="email">E-mail</label>
+                    <input class="form-control develas-input" type="email" id="email" placeholder="voce@exemplo.com">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label font-mono-tech small fw-bold text-develas-lime" for="assunto">Assunto</label>
+                    <select class="form-select develas-input" id="assunto">
+                      <option>Quero indicar uma vaga</option>
+                      <option>Minha empresa quer divulgar vagas</option>
+                      <option>Tenho uma dúvida</option>
+                      <option>Outro assunto</option>
+                    </select>
+                  </div>
+                  <div class="mb-4">
+                    <label class="form-label font-mono-tech small fw-bold text-develas-lime" for="mensagem">Mensagem</label>
+                    <textarea class="form-control develas-input" id="mensagem" rows="5" placeholder="Escreva sua mensagem aqui..."></textarea>
+                  </div>
+                  <button class="btn btn-develas-pill" type="submit" disabled style="opacity: 0.65;">
+                    Envio de mensagens em breve
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card develas-card p-3 p-md-4 h-100">
+              <div class="card-body">
+                <span class="badge-mod d-inline-block mb-3 font-mono-tech">CANAL DIRETO</span>
+                <h2 class="h5 fw-bold text-develas-main mb-3">Por que falar com a gente?</h2>
+                <ul class="list-group list-group-flush">
+                  <li class="list-group-item px-0 develas-list-item">Indicar uma vaga que viu por aí</li>
+                  <li class="list-group-item px-0 develas-list-item">Trazer a sua empresa como parceira</li>
+                  <li class="list-group-item px-0 develas-list-item">Tirar dúvidas sobre o Coletivo</li>
+                  <li class="list-group-item px-0 develas-list-item">Sugerir melhorias no site</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="develas-footer py-4 mt-auto">
+    <div class="container d-flex flex-wrap justify-content-center justify-content-sm-between
+                text-center text-sm-start gap-2 small">
+      <span>DevElas · Feito com Python e Django por Sica Way</span>
+      <span class="d-flex gap-3">
+        <a class="develas-footer-link" href="#contato" onclick="irPara('contato'); return false;">Fale Conosco</a>
+        <a class="develas-footer-link" href="#inicio" onclick="irPara('inicio'); return false;">Início</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Dados de demonstração para a prévia estática
+    const vagasDemo = [
+      {
+        titulo: 'Desenvolvedora Front-end Júnior',
+        empresa: 'Pixel Lab',
+        cidade: 'São Paulo · SP',
+        modalidade: 'Remoto',
+        area: 'Front-end',
+        nivel: 'Júnior',
+        compat: 83,
+        skills: ['HTML', 'CSS', 'JavaScript'],
+        prazo: '30/01/2027'
+      },
+      {
+        titulo: 'Desenvolvedora Python / Django',
+        empresa: 'TechNova',
+        cidade: 'Rio de Janeiro · RJ',
+        modalidade: 'Híbrido',
+        area: 'Back-end',
+        nivel: 'Júnior',
+        compat: 67,
+        skills: ['Python', 'Django', 'SQL'],
+        prazo: '15/02/2027'
+      },
+      {
+        titulo: 'UI/UX Designer Pleno',
+        empresa: 'Studio Cria',
+        cidade: 'Curitiba · PR',
+        modalidade: 'Remoto',
+        area: 'Design',
+        nivel: 'Pleno',
+        compat: 100,
+        skills: ['Figma', 'UI Design', 'Design System'],
+        prazo: '28/02/2027'
+      }
+    ];
+
+    function renderizarCardVaga(vaga) {
+      return `
+        <div class="col">
+          <div class="card h-100 develas-card develas-card-hover p-2">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                <span class="badge-mod">${vaga.modalidade}</span>
+                <span class="badge-compat">${vaga.compat}% compatível</span>
+              </div>
+              <h2 class="h5 fw-bold text-develas-main">${vaga.titulo}</h2>
+              <p class="text-develas-sec small mb-3">${vaga.empresa} · ${vaga.cidade}</p>
+              <p class="mb-3 d-flex flex-wrap gap-2">
+                <span class="badge-area">${vaga.area}</span>
+                <span class="badge-nivel">${vaga.nivel}</span>
+              </p>
+              <p class="small text-develas-sec mb-2">
+                <strong class="font-mono-tech text-develas-main">Skills:</strong> ${vaga.skills.join(' · ')}
+              </p>
+              <p class="small text-develas-sec mb-0">
+                Inscrições até <strong class="font-mono-tech text-develas-lime">${vaga.prazo}</strong>
+              </p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+              <button type="button" class="btn btn-develas-pill w-100" onclick="alert('Prévia visual: a candidatura real acontece no sistema Django.')">
+                Ver vaga
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderizarVagas(lista) {
+      const muralGrid = document.getElementById('mural-vagas-grid');
+      const contador = document.getElementById('mural-contador');
+      if (lista.length === 0) {
+        muralGrid.innerHTML = `<div class="col-12"><div class="develas-card p-4 text-develas-sec">Nenhuma vaga com esses filtros por enquanto.</div></div>`;
+        contador.textContent = '0 vagas com esses filtros.';
+        return;
+      }
+      muralGrid.innerHTML = lista.map(renderizarCardVaga).join('');
+      contador.textContent = `${lista.length} vaga${lista.length > 1 ? 's' : ''} esperando por você.`;
+    }
+
+    function filtrarVagas(e) {
+      e.preventDefault();
+      const area = document.getElementById('filtro-area').value;
+      const nivel = document.getElementById('filtro-nivel').value;
+      const mod = document.getElementById('filtro-modalidade').value;
+      const filtradas = vagasDemo.filter(v =>
+        (!area || v.area === area) &&
+        (!nivel || v.nivel === nivel) &&
+        (!mod || v.modalidade === mod)
+      );
+      renderizarVagas(filtradas);
+    }
+
+    function limparFiltros() {
+      document.getElementById('filtro-area').value = '';
+      document.getElementById('filtro-nivel').value = '';
+      document.getElementById('filtro-modalidade').value = '';
+      renderizarVagas(vagasDemo);
+    }
+
+    function irPara(pagina) {
+      document.querySelectorAll('.pagina-view').forEach(el => el.classList.remove('ativa'));
+      document.getElementById(`view-${pagina}`).classList.add('ativa');
+
+      document.querySelectorAll('[data-nav]').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('data-nav') === pagina);
+      });
+
+      const menuCollapse = document.getElementById('menu');
+      if (menuCollapse.classList.contains('show')) {
+        bootstrap.Collapse.getOrCreateInstance(menuCollapse).hide();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Inicializa grids e botão de tema
+    document.getElementById('home-vagas-grid').innerHTML = vagasDemo.map(renderizarCardVaga).join('');
+    renderizarVagas(vagasDemo);
+
+    const btnTema = document.getElementById('theme-toggle');
+    btnTema.addEventListener('click', () => {
+      const atual = document.documentElement.getAttribute('data-theme');
+      const proximo = atual === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', proximo);
+      localStorage.setItem('develas-theme', proximo);
+    });
+  </script>
+</body>
+</html>
